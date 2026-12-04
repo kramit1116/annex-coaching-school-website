@@ -4,6 +4,9 @@ build/
 coverage/
 .next/
 .vite/
+.vercel/
+__pycache__/
+*.py[cod]
 *.log
 .env
 .env.*
