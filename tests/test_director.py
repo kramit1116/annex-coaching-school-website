@@ -35,7 +35,7 @@ class DirectorTests(unittest.TestCase):
 
         tablet = re.search(r"@media\s*\(min-width:\s*600px\)\s*\{(.*?)(?=@media|\Z)", css, re.S)
         self.assertIsNotNone(tablet)
-        self.assertNotRegex(tablet.group(1), r"\.director\s*\{[^}]*grid-template-columns:")
+        self.assertRegex(tablet.group(1), r"\.director\s*\{[^}]*grid-template-columns:\s*5fr\s+7fr")
         base = css.split("@media (min-width: 600px)", 1)[0]
         self.assertRegex(base, r"\.site-header__inner\s*\{[^}]*flex-direction:\s*column")
 
