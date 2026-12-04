@@ -15,9 +15,21 @@ check AC-2 'The page links to exactly the two YouTube URLs and the Facebook URL 
 python3 -m unittest tests.test_links -v
 FORGE_AC_2
 )"
+check AC-3 'The #director section presents Chandan Moser as Director with a figure using the' "$(cat <<'FORGE_AC_3'
+python3 -m unittest tests.test_director -v
+FORGE_AC_3
+)"
+check AC-4 'The #toppers section immediately follows #director and holds exactly 4 placehold' "$(cat <<'FORGE_AC_4'
+python3 -m unittest tests.test_toppers -v
+FORGE_AC_4
+)"
 check AC-7 'The site is self-contained: no script, iframe or inline style, no external style' "$(cat <<'FORGE_AC_7'
 python3 scripts/check_site.py site && python3 -m unittest tests.test_self_contained -v
 FORGE_AC_7
 )"
+check AC-8 'No unverified facts are invented: visible page text contains no phone-number-lik' "$(cat <<'FORGE_AC_8'
+python3 -m unittest tests.test_honesty -v
+FORGE_AC_8
+)"
 [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }
-echo "all 3 acceptance check(s) passed"
+echo "all 6 acceptance check(s) passed"
