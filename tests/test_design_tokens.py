@@ -142,6 +142,35 @@ class DesignTokenTests(unittest.TestCase):
             with self.subTest(token=name):
                 self.assertIn(value.strip(), FONT_SIZES)
 
+    def test_svg_text_declares_a_font_size_from_the_design_scale(self):
+        checked = 0
+        for path in sorted(Path("site/assets").rglob("*.svg")):
+            raw = path.read_text(encoding="utf-8")
+            with self.subTest(path=str(path)):
+                # A scale() transform would resize text past the type scale.
+                self.assertNotIn("scale(", raw)
+                for tag in re.findall(r"<text\b[^>]*>", raw):
+                    checked += 1
+                    size = re.search(r'\sfont-size="([^"]*)"', tag)
+                    self.assertIsNotNone(size, "SVG text has no font-size")
+                    self.assertIn(size.group(1), FONT_SIZES)
+        self.assertTrue(checked, "no SVG text elements found")
+
+    def test_css_text_colour_comes_from_a_token(self):
+        values = [
+            value
+            for prop, value in colour_declarations(self.css)
+            if prop == "color"
+        ]
+        self.assertTrue(values, "no color declarations found")
+        for value in values:
+            with self.subTest(value=value):
+                self.assertTrue(
+                    value.lower() == "currentcolor"
+                    or re.fullmatch(r"var\(--[a-z0-9-]+\)", value),
+                    f"{value} is not a palette token",
+                )
+
     def test_at_most_two_resolved_font_family_stacks(self):
         custom = {
             name: " ".join(value.split())

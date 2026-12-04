@@ -92,6 +92,14 @@ class ResponsiveCssTests(unittest.TestCase):
                         f"{prop} uses more than 100vw",
                     )
 
+    def test_channel_blocks_fill_their_grid_row(self):
+        # One long handle wraps to two lines; the other blocks must match it.
+        for selectors, declarations in css_rules(self.css):
+            if selectors == ".social-links a":
+                self.assertRegex(declarations, r"(?<![-\w])height\s*:\s*100%")
+                return
+        self.fail("no .social-links a rule found")
+
     def test_viewport_meta_is_present(self):
         metas = self.root.find_all("meta", name="viewport")
         self.assertEqual(len(metas), 1)
