@@ -2,6 +2,7 @@
 
 import unittest
 from pathlib import Path
+import re
 
 from tests.sitehtml import load
 
@@ -18,6 +19,28 @@ class DirectorTests(unittest.TestCase):
 
     def test_section_exists(self):
         self.assertIsNotNone(self.section)
+
+    def test_heading_precedes_image_and_responsive_layout_is_compact(self):
+        content = self.section.find("div", class_="wrap")
+        children = content.element_children()
+        self.assertEqual(children[0].attrs.get("class"), "director__text")
+        self.assertEqual(children[1].tag, "figure")
+
+        css = Path("site/css/styles.css").read_text(encoding="utf-8")
+        mobile_figure = re.search(
+            r"\.director__figure\s*\{([^}]*)\}", css
+        )
+        self.assertIsNotNone(mobile_figure)
+        self.assertRegex(mobile_figure.group(1), r"max-width:\s*220px")
+
+        tablet = re.search(r"@media\s*\(min-width:\s*600px\)\s*\{(.*?)(?=@media|\Z)", css, re.S)
+        self.assertIsNotNone(tablet)
+        self.assertRegex(tablet.group(1), r"\.director\s*\{[^}]*grid-template-columns:")
+        self.assertRegex(tablet.group(1), r"\.director\s*\{[^}]*align-items:\s*center")
+
+        desktop = re.search(r"@media\s*\(min-width:\s*960px\)\s*\{(.*)\}\s*$", css, re.S)
+        self.assertIsNotNone(desktop)
+        self.assertRegex(desktop.group(1), r"\.director\s*\{[^}]*align-items:\s*center")
 
     def test_section_has_one_figure_with_the_placeholder_image(self):
         figures = self.section.find_all("figure")
