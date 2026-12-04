@@ -7,5 +7,17 @@ check() {
   if bash -c "$3"; then echo "PASS $1"; else echo "FAIL $1"; failed="$failed $1"; fi
   echo "::endgroup::"
 }
+check AC-1 'site/index.html is a complete HTML document (lang=en, charset, viewport, descrip' "$(cat <<'FORGE_AC_1'
+python3 -m unittest tests.test_structure -v
+FORGE_AC_1
+)"
+check AC-2 'The page links to exactly the two YouTube URLs and the Facebook URL from the bri' "$(cat <<'FORGE_AC_2'
+python3 -m unittest tests.test_links -v
+FORGE_AC_2
+)"
+check AC-7 'The site is self-contained: no script, iframe or inline style, no external style' "$(cat <<'FORGE_AC_7'
+python3 scripts/check_site.py site && python3 -m unittest tests.test_self_contained -v
+FORGE_AC_7
+)"
 [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }
-echo "all 0 acceptance check(s) passed"
+echo "all 3 acceptance check(s) passed"
