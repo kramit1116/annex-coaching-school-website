@@ -29,9 +29,34 @@ class DesignReviewFixTests(unittest.TestCase):
         )
         self.assertIsNotNone(tablet)
         rules = tablet.group(1)
-        self.assertRegex(rules, r"\.site-header__inner\s*\{[^}]*flex-direction:\s*column")
+        self.assertRegex(rules, r"\.site-header__inner\s*\{[^}]*flex-direction:\s*row")
+        self.assertRegex(rules, r"\.site-nav\s*\{[^}]*width:\s*auto")
         self.assertRegex(rules, r"\.site-nav\s+ul\s*\{[^}]*flex-wrap:\s*nowrap")
         self.assertRegex(rules, r"\.hero\s+\.wrap\s*\{[^}]*max-width:\s*\d+rem")
+
+    def test_about_and_school_use_two_columns_on_tablet(self):
+        tablet = re.search(
+            r"@media\s*\(min-width:\s*600px\)\s*\{(.*?)(?=@media|\Z)",
+            self.css,
+            re.S,
+        )
+        self.assertIsNotNone(tablet)
+        self.assertRegex(
+            tablet.group(1),
+            r"\.section-grid\s*\{[^}]*grid-template-columns:\s*5fr\s+7fr",
+        )
+
+    def test_director_figure_and_text_use_two_columns_on_tablet(self):
+        tablet = re.search(
+            r"@media\s*\(min-width:\s*600px\)\s*\{(.*?)(?=@media|\Z)",
+            self.css,
+            re.S,
+        )
+        self.assertIsNotNone(tablet)
+        self.assertRegex(
+            tablet.group(1),
+            r"\.director\s*\{[^}]*grid-template-columns:\s*5fr\s+7fr",
+        )
 
     def test_desktop_director_text_starts_at_photo_top(self):
         desktop = re.search(
