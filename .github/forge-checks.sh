@@ -23,6 +23,14 @@ check AC-4 'The #toppers section immediately follows #director and holds exactly
 python3 -m unittest tests.test_toppers -v
 FORGE_AC_4
 )"
+check AC-5 'The stylesheet is mobile-first: images are fluid (max-width 100%), layout media ' "$(cat <<'FORGE_AC_5'
+python3 -m unittest tests.test_responsive_css -v
+FORGE_AC_5
+)"
+check AC-6 'Accessibility basics hold: skip link first in body targets #main, nav has aria-l' "$(cat <<'FORGE_AC_6'
+python3 -m unittest tests.test_accessibility -v
+FORGE_AC_6
+)"
 check AC-7 'The site is self-contained: no script, iframe or inline style, no external style' "$(cat <<'FORGE_AC_7'
 python3 scripts/check_site.py site && python3 -m unittest tests.test_self_contained -v
 FORGE_AC_7
@@ -31,5 +39,9 @@ check AC-8 'No unverified facts are invented: visible page text contains no phon
 python3 -m unittest tests.test_honesty -v
 FORGE_AC_8
 )"
+check AC-9 'The CSS follows DESIGN.md: only palette colours #FBF7EE #FFFDF8 #1C1B17 #5A5648 ' "$(cat <<'FORGE_AC_9'
+python3 -m unittest tests.test_design_tokens -v
+FORGE_AC_9
+)"
 [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }
-echo "all 6 acceptance check(s) passed"
+echo "all 9 acceptance check(s) passed"
