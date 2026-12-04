@@ -114,6 +114,12 @@ class DesignTokenTests(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertEqual(actual.get(token), value)
 
+    def test_css_custom_property_references_are_defined(self):
+        definitions = set(re.findall(r"(--[a-z0-9-]+)\s*:", self.css))
+        references = set(re.findall(r"var\(\s*(--[a-z0-9-]+)", self.css))
+        self.assertTrue(references, "no CSS custom property references found")
+        self.assertEqual(references - definitions, set())
+
     def test_svg_assets_use_only_palette_hex_values(self):
         svgs = sorted(Path("site/assets").rglob("*.svg"))
         self.assertTrue(svgs, "no SVG assets found")
