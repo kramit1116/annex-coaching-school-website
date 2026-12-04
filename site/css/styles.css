@@ -156,7 +156,7 @@ a {
 
 .kicker {
   margin: 0 0 var(--s-2);
-  color: var(--chalk);
+  color: var(--green);
   font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
