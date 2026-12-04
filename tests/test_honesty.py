@@ -56,14 +56,15 @@ class HonestyTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 self.assertIn(expected, self.text)
 
-    def test_copy_uses_the_supplied_free_lesson_promise_without_exam_claims(self):
+    def test_copy_makes_no_unverified_youtube_pricing_or_outcome_claims(self):
         description = next(
             node.attrs.get("content", "")
             for node in self.root.find_all("meta")
             if node.attrs.get("name", "").lower() == "description"
         )
         copy = f"{description} {self.text}".lower()
-        self.assertIn("watch our lessons free on youtube", copy)
+        self.assertNotIn("watch our lessons free on youtube", copy)
+        self.assertNotIn("lessons free", copy)
         self.assertNotIn("before an exam", copy)
         self.assertNotIn("prepare for exams", copy)
 
