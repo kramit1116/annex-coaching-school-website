@@ -330,7 +330,7 @@ a {
 }
 
 .director__figure {
-  max-width: 320px;
+  max-width: 220px;
   margin: 0;
 }
 
@@ -517,6 +517,16 @@ a {
     align-items: center;
     gap: var(--s-4);
   }
+
+  .director {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .director__figure {
+    max-width: 100%;
+  }
 }
 
 @media (min-width: 960px) {
@@ -557,10 +567,7 @@ a {
   .director {
     grid-template-columns: 5fr 7fr;
     gap: var(--s-7);
-  }
-
-  .director__figure {
-    max-width: none;
+    align-items: center;
   }
 
   .toppers {
