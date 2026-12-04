@@ -98,6 +98,22 @@ class DesignTokenTests(unittest.TestCase):
                 self.assertEqual(len(value) - 1, 6, "colours must be six digits")
                 self.assertIn(value[1:].upper(), PALETTE)
 
+    def test_palette_tokens_match_the_documented_names_and_values(self):
+        expected = {
+            "--paper": "#FBF7EE",
+            "--surface": "#FFFDF8",
+            "--ink": "#1C1B17",
+            "--muted": "#5A5648",
+            "--line": "#D9D1BE",
+            "--green": "#1F4D3A",
+            "--marigold": "#E0A526",
+            "--danger": "#A3271F",
+        }
+        actual = dict(re.findall(r"(--[a-z-]+)\s*:\s*(#[0-9A-Fa-f]{6})", self.css))
+        for token, value in expected.items():
+            with self.subTest(token=token):
+                self.assertEqual(actual.get(token), value)
+
     def test_svg_assets_use_only_palette_hex_values(self):
         svgs = sorted(Path("site/assets").rglob("*.svg"))
         self.assertTrue(svgs, "no SVG assets found")

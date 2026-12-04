@@ -31,15 +31,17 @@ class DirectorTests(unittest.TestCase):
             r"\.director__figure\s*\{([^}]*)\}", css
         )
         self.assertIsNotNone(mobile_figure)
-        self.assertRegex(mobile_figure.group(1), r"max-width:\s*220px")
+        self.assertRegex(mobile_figure.group(1), r"max-width:\s*320px")
 
         tablet = re.search(r"@media\s*\(min-width:\s*600px\)\s*\{(.*?)(?=@media|\Z)", css, re.S)
         self.assertIsNotNone(tablet)
-        self.assertRegex(tablet.group(1), r"\.director\s*\{[^}]*grid-template-columns:")
-        self.assertRegex(tablet.group(1), r"\.director\s*\{[^}]*align-items:\s*center")
+        self.assertNotRegex(tablet.group(1), r"\.director\s*\{[^}]*grid-template-columns:")
+        base = css.split("@media (min-width: 600px)", 1)[0]
+        self.assertRegex(base, r"\.site-header__inner\s*\{[^}]*flex-direction:\s*column")
 
         desktop = re.search(r"@media\s*\(min-width:\s*960px\)\s*\{(.*)\}\s*$", css, re.S)
         self.assertIsNotNone(desktop)
+        self.assertRegex(desktop.group(1), r"\.director\s*\{[^}]*grid-template-columns:\s*5fr\s+7fr")
         self.assertRegex(desktop.group(1), r"\.director\s*\{[^}]*align-items:\s*center")
 
     def test_section_has_one_figure_with_the_placeholder_image(self):
