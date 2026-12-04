@@ -13,12 +13,12 @@ class DesignReviewFixTests(unittest.TestCase):
         with open("site/css/styles.css", encoding="utf-8") as stylesheet:
             cls.css = stylesheet.read()
 
-    def test_hero_lead_uses_the_specified_lesson_promise(self):
+    def test_hero_lead_sticks_to_verified_identity_and_location(self):
         lead = self.root.by_id("home").find("p", class_="hero__lead")
         self.assertEqual(
             lead.text(),
             "Coaching and schooling for students of Bartara and Gaya, directed by "
-            "Chandan Moser. Watch our lessons free on YouTube.",
+            "Chandan Moser.",
         )
 
     def test_tablet_header_and_hero_have_deliberate_composition(self):
