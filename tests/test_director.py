@@ -1,0 +1,69 @@
+"""AC-3: the director figure, its labelled placeholder photo and Facebook link."""
+
+import unittest
+from pathlib import Path
+
+from tests.sitehtml import load
+
+INDEX = "site/index.html"
+FACEBOOK = "https://www.facebook.com/chandan.moser.2025"
+PLACEHOLDER = "assets/img/director-placeholder.svg"
+
+
+class DirectorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = load(INDEX)
+        cls.section = cls.root.by_id("director")
+
+    def test_section_exists(self):
+        self.assertIsNotNone(self.section)
+
+    def test_section_has_one_figure_with_the_placeholder_image(self):
+        figures = self.section.find_all("figure")
+        self.assertEqual(len(figures), 1)
+        figure = figures[0]
+        images = figure.find_all("img")
+        self.assertEqual(len(images), 1)
+
+        image = images[0]
+        self.assertEqual(image.attrs.get("src"), PLACEHOLDER)
+        self.assertEqual(image.attrs.get("data-placeholder"), "true")
+        for attribute in ("width", "height"):
+            value = image.attrs.get(attribute, "")
+            self.assertRegex(value, r"^\d+$", f"{attribute} must be an integer")
+        self.assertEqual(
+            (int(image.attrs["width"]), int(image.attrs["height"])),
+            (400, 500),
+        )
+
+    def test_alt_names_chandan_moser_and_the_placeholder(self):
+        image = self.section.find("img")
+        self.assertIsNotNone(image)
+        alt = image.attrs.get("alt", "").lower()
+        self.assertIn("chandan moser", alt)
+        self.assertIn("placeholder", alt)
+
+    def test_caption_marks_the_missing_photo(self):
+        figure = self.section.find("figure")
+        caption = figure.find("figcaption")
+        self.assertIsNotNone(caption)
+        self.assertIn("Photo to be added", caption.text())
+
+    def test_section_text_names_the_director(self):
+        text = self.section.text()
+        self.assertIn("Chandan Moser", text)
+        self.assertIn("Director", text)
+
+    def test_section_links_to_facebook(self):
+        hrefs = [link.attrs.get("href") for link in self.section.find_all("a")]
+        self.assertIn(FACEBOOK, hrefs)
+
+    def test_placeholder_file_exists_and_is_not_lazy_loaded(self):
+        image = self.section.find("img")
+        self.assertTrue((Path("site") / image.attrs["src"]).is_file())
+        self.assertNotEqual(image.attrs.get("loading"), "lazy")
+
+
+if __name__ == "__main__":
+    unittest.main()
