@@ -1,9 +1,10 @@
 """AC-4: the toppers list follows the director and holds four honest placeholders."""
 
+import re
 import unittest
 from pathlib import Path
 
-from tests.sitehtml import has_class, load
+from tests.sitehtml import css_text, has_class, load
 
 INDEX = "site/index.html"
 PLACEHOLDER = "assets/img/topper-placeholder.svg"
@@ -70,6 +71,20 @@ class ToppersTests(unittest.TestCase):
                 image = item.find("img")
                 self.assertIsNotNone(image)
                 self.assertEqual(image.attrs.get("loading"), "lazy")
+
+    def test_placeholder_art_shows_before_the_lazy_image_loads(self):
+        # A lazy image far below a phone viewport is not fetched yet, which
+        # left four blank tiles. CSS backgrounds do not wait for scrolling.
+        rule = re.search(
+            r'\.topper img\[data-placeholder="true"\]\s*\{([^}]*)\}', css_text()
+        )
+        self.assertIsNotNone(rule, "no placeholder background rule for toppers")
+        url = re.search(r'background-image\s*:\s*url\("([^"]+)"\)', rule.group(1))
+        self.assertIsNotNone(url, "the rule sets no background image")
+        target = (Path("site/css") / url.group(1)).resolve()
+        self.assertEqual(target, (Path("site") / PLACEHOLDER).resolve())
+        self.assertTrue(target.is_file())
+        self.assertRegex(rule.group(1), r"background-size\s*:\s*cover")
 
     def test_each_card_states_the_missing_name_and_result(self):
         topper_list = self.section.find("ul", class_="toppers")

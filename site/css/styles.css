@@ -404,6 +404,12 @@ a {
   border-radius: 2px;
 }
 
+/* A lazy image that has not loaded yet still shows the placeholder art. */
+.topper img[data-placeholder="true"] {
+  background-image: url("../assets/img/topper-placeholder.svg");
+  background-size: cover;
+}
+
 .topper h3 {
   margin: var(--s-3) 0 var(--s-1);
   color: var(--muted);
