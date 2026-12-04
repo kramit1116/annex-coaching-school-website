@@ -42,7 +42,7 @@ class DirectorTests(unittest.TestCase):
         desktop = re.search(r"@media\s*\(min-width:\s*960px\)\s*\{(.*)\}\s*$", css, re.S)
         self.assertIsNotNone(desktop)
         self.assertRegex(desktop.group(1), r"\.director\s*\{[^}]*grid-template-columns:\s*5fr\s+7fr")
-        self.assertRegex(desktop.group(1), r"\.director\s*\{[^}]*align-items:\s*center")
+        self.assertRegex(desktop.group(1), r"\.director\s*\{[^}]*align-items:\s*start")
 
     def test_section_has_one_figure_with_the_placeholder_image(self):
         figures = self.section.find_all("figure")

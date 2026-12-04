@@ -511,6 +511,26 @@ a {
     padding-inline: var(--s-5);
   }
 
+  .site-header__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-2);
+  }
+
+  .site-nav ul {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--s-1);
+  }
+
+  .site-nav a {
+    padding-inline: 0;
+  }
+
+  .hero .wrap {
+    max-width: 42rem;
+  }
+
   .hero__actions {
     flex-direction: row;
     flex-wrap: wrap;
@@ -547,7 +567,7 @@ a {
   .director {
     grid-template-columns: 5fr 7fr;
     gap: var(--s-7);
-    align-items: center;
+    align-items: start;
   }
 
   .site-nav {
