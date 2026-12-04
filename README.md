@@ -135,6 +135,15 @@ below:
 Keep `target="_blank"` and `rel="noopener noreferrer"` so the link opens safely in a new
 tab. Do not add tracking parameters to the URL.
 
+## Tests after the content changes
+
+The checks in `tests/test_director.py` and `tests/test_toppers.py` assert today's
+placeholder state on purpose. After real photos are added, update their expected `src`,
+`alt`, `data-placeholder` and caption or name values to match the new content, and keep the
+checks in place. If an Instagram link is added, update the three-link expectations in
+`tests/test_links.py` at the same time. Do not delete or skip a check to make the suite
+pass; fix the page or update the expectation to the real content.
+
 ## Editing the words
 
 The copy is plain English for parents and students. Please do not invent courses, fees,
