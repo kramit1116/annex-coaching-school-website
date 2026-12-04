@@ -43,5 +43,9 @@ check AC-9 'The CSS follows DESIGN.md: only palette colours #FBF7EE #FFFDF8 #1C1
 python3 -m unittest tests.test_design_tokens -v
 FORGE_AC_9
 )"
+check AC-10 'README.md documents deploying site/ to Vercel with the vercel deploy --prod comm' "$(cat <<'FORGE_AC_10'
+python3 -m unittest tests.test_readme -v
+FORGE_AC_10
+)"
 [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }
-echo "all 9 acceptance check(s) passed"
+echo "all 10 acceptance check(s) passed"
