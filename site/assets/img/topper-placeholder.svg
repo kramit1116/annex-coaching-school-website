@@ -5,5 +5,5 @@
   <path d="M 132 184 L 132 246 Q 200 286 268 246 L 268 184" fill="#FBF7EE" stroke="#5A5648" stroke-width="6" stroke-linecap="round"/>
   <path d="M 322 154 L 322 244" fill="#FBF7EE" stroke="#5A5648" stroke-width="5" stroke-linecap="round"/>
   <rect x="314" y="244" width="16" height="16" fill="#5A5648"/>
-  <text transform="translate(200 330) scale(2)" text-anchor="middle" fill="#5A5648" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif' font-weight="600">Photo to be added</text>
+  <text x="200" y="330" font-size="2.25rem" text-anchor="middle" fill="#5A5648" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif' font-weight="600">Photo to be added</text>
 </svg>
